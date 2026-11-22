@@ -1,0 +1,2857 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+          The starting vocabulary. Generated once; the live copy is the model,
+          maintained from Inventory > Configuration > AI Product Finder > Finder
+          Terminology, and noupdate keeps a module update from undoing edits.
+        -->
+        <record id="term_domain_electrical" model="construction.finder.term">
+            <field name="name">electrical</field>
+            <field name="name_ar">كهرباء</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">electrical
+electric
+كهرباء
+كهربائي
+كهربائية
+كهربا
+elec</field>
+            <field name="category_keywords">electrical
+electric
+cable
+cables
+lighting
+wiring
+switchgear
+earthing
+lv
+elv</field>
+        </record>
+        <record id="term_domain_hvac" model="construction.finder.term">
+            <field name="name">hvac</field>
+            <field name="name_ar">تكييف</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">hvac
+air conditioning
+air-conditioning
+ac
+ventilation
+تكييف
+تكيف
+مكيفات
+تهوية
+تهويه
+ميكانيك
+ميكانيكي
+mechanical</field>
+            <field name="category_keywords">hvac
+air conditioning
+duct
+ducting
+ventilation
+mechanical
+chilled water
+ac</field>
+        </record>
+        <record id="term_domain_plumbing" model="construction.finder.term">
+            <field name="name">plumbing</field>
+            <field name="name_ar">صحية</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">plumbing
+sanitary
+drainage
+صحية
+صحي
+صحيه
+تمديدات
+سباكة
+سباكه
+مواسير
+drainage
+water supply</field>
+            <field name="category_keywords">plumbing
+sanitary
+drainage
+water supply
+pipes
+piping
+ppr
+upvc
+hdpe</field>
+        </record>
+        <record id="term_domain_fire_fighting" model="construction.finder.term">
+            <field name="name">fire fighting</field>
+            <field name="name_ar">إطفاء</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">fire fighting
+firefighting
+fire alarm
+fire protection
+اطفاء
+حريق
+انذار</field>
+            <field name="category_keywords">fire
+fire fighting
+fire alarm
+sprinkler</field>
+        </record>
+        <record id="term_domain_civil" model="construction.finder.term">
+            <field name="name">civil</field>
+            <field name="name_ar">مدني</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">civil
+construction
+structural
+مدني
+انشاءات
+انشائي
+بناء
+عمار
+concrete works</field>
+            <field name="category_keywords">civil
+construction
+concrete
+steel
+masonry
+building
+structural
+aggregates</field>
+        </record>
+        <record id="term_domain_finishing" model="construction.finder.term">
+            <field name="name">finishing</field>
+            <field name="name_ar">تشطيبات</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">finishing</field>
+            <field name="synonyms">finishing
+finishes
+تشطيب
+تشطيبات
+دهانات
+paints</field>
+            <field name="category_keywords">finishing
+finishes
+paint
+tiles
+flooring
+ceiling
+gypsum</field>
+        </record>
+        <record id="term_domain_wood_manufacturing" model="construction.finder.term">
+            <field name="name">wood manufacturing</field>
+            <field name="name_ar">تصنيع خشب</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">wood
+wooden
+timber
+joinery
+carpentry
+خشب
+خشبي
+خشبية
+نجارة
+نجاره
+تصنيع ابواب
+ابواب خشب
+مصنع</field>
+            <field name="category_keywords">wood
+wooden
+timber
+joinery
+door
+doors
+window
+windows
+plywood
+mdf
+veneer
+hardware</field>
+        </record>
+        <record id="term_domain_safety" model="construction.finder.term">
+            <field name="name">safety</field>
+            <field name="name_ar">سلامة</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">general</field>
+            <field name="synonyms">safety
+ppe
+سلامة
+سلامه
+وقاية
+وقايه</field>
+            <field name="category_keywords">safety
+ppe
+protection</field>
+        </record>
+        <record id="term_domain_tools" model="construction.finder.term">
+            <field name="name">tools</field>
+            <field name="name_ar">عدد</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">general</field>
+            <field name="synonyms">tools
+tool
+عدة
+عده
+عدد
+ادوات
+اداة
+اداه</field>
+            <field name="category_keywords">tools
+hand tools
+power tools
+equipment</field>
+        </record>
+        <record id="term_domain_hardware" model="construction.finder.term">
+            <field name="name">hardware</field>
+            <field name="name_ar">خردوات</field>
+            <field name="kind">domain</field>
+            <field name="domain_key">general</field>
+            <field name="synonyms">hardware
+ironmongery
+خردوات
+خردة
+اكسسوارات
+accessories</field>
+            <field name="category_keywords">hardware
+ironmongery
+accessories
+fasteners</field>
+        </record>
+        <record id="term_product_type_cable" model="construction.finder.term">
+            <field name="name">cable</field>
+            <field name="name_ar">كبل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">cable
+cables
+wire
+wires
+كبل
+كابل
+كيبل
+كبلات
+كابلات
+سلك
+اسلاك
+كيابل</field>
+        </record>
+        <record id="term_product_type_cable_tray" model="construction.finder.term">
+            <field name="name">cable tray</field>
+            <field name="name_ar">تراي كابل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">cable tray
+cable trays
+tray
+trays
+تراي
+تراي كابل
+تراي كبل
+صينية كابل
+صينيه كابل
+صواني كابل</field>
+        </record>
+        <record id="term_product_type_cable_ladder" model="construction.finder.term">
+            <field name="name">cable ladder</field>
+            <field name="name_ar">سلم كابل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">cable ladder
+cable ladders
+ladder
+سلم كابل
+سلم كبل
+لادر</field>
+        </record>
+        <record id="term_product_type_trunking" model="construction.finder.term">
+            <field name="name">trunking</field>
+            <field name="name_ar">ترنكنج</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">trunking
+trunk
+ترنكنج
+ترنك
+مجرى كابل</field>
+        </record>
+        <record id="term_product_type_conduit" model="construction.finder.term">
+            <field name="name">conduit</field>
+            <field name="name_ar">ماسورة كهرباء</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">conduit
+conduits
+كوندويت
+كونديت
+ماسورة كهرباء
+ماسوره كهربا
+بربخ
+بواري</field>
+        </record>
+        <record id="term_product_type_junction_box" model="construction.finder.term">
+            <field name="name">junction box</field>
+            <field name="name_ar">علبة توزيع</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">junction box
+junction boxes
+jb
+j box
+علبة توزيع
+علبه توزيع
+علبة تجميع
+جنكشن بوكس
+بوكس</field>
+        </record>
+        <record id="term_product_type_distribution_board" model="construction.finder.term">
+            <field name="name">distribution board</field>
+            <field name="name_ar">لوحة توزيع</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">distribution board
+distribution boards
+db
+dbs
+panel board
+panelboard
+لوحة توزيع
+لوحه توزيع
+لوحة كهرباء
+لوحه كهربا
+طبلون
+طبلونة
+تابلو</field>
+        </record>
+        <record id="term_product_type_mccb" model="construction.finder.term">
+            <field name="name">mccb</field>
+            <field name="name_ar">قاطع MCCB</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">mccb
+mccbs
+moulded case circuit breaker
+molded case
+قاطع mccb</field>
+        </record>
+        <record id="term_product_type_mcb" model="construction.finder.term">
+            <field name="name">mcb</field>
+            <field name="name_ar">قاطع MCB</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">mcb
+mcbs
+miniature circuit breaker
+قاطع mcb
+قاطع صغير</field>
+        </record>
+        <record id="term_product_type_circuit_breaker" model="construction.finder.term">
+            <field name="name">circuit breaker</field>
+            <field name="name_ar">قاطع</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">circuit breaker
+circuit breakers
+breaker
+breakers
+قاطع
+قواطع
+قاطع كهرباء
+ديجنكتور
+دجنكتور
+اوتومات</field>
+        </record>
+        <record id="term_product_type_isolator" model="construction.finder.term">
+            <field name="name">isolator</field>
+            <field name="name_ar">عازل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">isolator
+isolators
+isolating switch
+عازل
+ايزوليتر
+مفتاح عزل</field>
+        </record>
+        <record id="term_product_type_switch" model="construction.finder.term">
+            <field name="name">switch</field>
+            <field name="name_ar">مفتاح</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">switch
+switches
+مفتاح
+مفاتيح
+كبسة
+كبسه
+زر</field>
+        </record>
+        <record id="term_product_type_socket" model="construction.finder.term">
+            <field name="name">socket</field>
+            <field name="name_ar">بريزة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">socket
+sockets
+socket outlet
+outlet
+outlets
+power point
+بريزة
+بريزه
+برايز
+فيش
+قابس
+مقبس
+مأخذ
+ماخذ</field>
+        </record>
+        <record id="term_product_type_light_fitting" model="construction.finder.term">
+            <field name="name">light fitting</field>
+            <field name="name_ar">إنارة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">light
+lights
+lighting
+light fitting
+light fittings
+luminaire
+luminaires
+fixture
+fixtures
+lamp
+lamps
+انارة
+اناره
+اضاءة
+اضاءه
+لمبة
+لمبه
+لمبات
+سبوت
+سبوت لايت
+كشاف
+كشافات</field>
+        </record>
+        <record id="term_product_type_led_panel" model="construction.finder.term">
+            <field name="name">led panel</field>
+            <field name="name_ar">بانل LED</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">led panel
+led panels
+panel light
+panel lights
+بانل
+بانل ليد
+لوح انارة
+led</field>
+        </record>
+        <record id="term_product_type_emergency_light" model="construction.finder.term">
+            <field name="name">emergency light</field>
+            <field name="name_ar">إنارة طوارئ</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">emergency light
+emergency lights
+emergency lighting
+exit light
+exit sign
+انارة طوارئ
+اناره طوارئ
+طوارئ
+كشاف طوارئ</field>
+        </record>
+        <record id="term_product_type_earthing" model="construction.finder.term">
+            <field name="name">earthing</field>
+            <field name="name_ar">تأريض</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">earthing
+earth
+grounding
+ground
+earth rod
+earth pit
+تاريض
+ارضي
+ارضي
+قضيب تاريض</field>
+        </record>
+        <record id="term_product_type_busbar" model="construction.finder.term">
+            <field name="name">busbar</field>
+            <field name="name_ar">بسبار</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">busbar
+busbars
+bus bar
+bus duct
+busduct
+بسبار
+باسبار</field>
+        </record>
+        <record id="term_product_type_transformer" model="construction.finder.term">
+            <field name="name">transformer</field>
+            <field name="name_ar">محول</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">transformer
+transformers
+محول
+محولات
+ترانس</field>
+        </record>
+        <record id="term_product_type_generator" model="construction.finder.term">
+            <field name="name">generator</field>
+            <field name="name_ar">مولد</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">generator
+generators
+genset
+مولد
+مولدة
+مولده
+مولدات</field>
+        </record>
+        <record id="term_product_type_cable_gland" model="construction.finder.term">
+            <field name="name">cable gland</field>
+            <field name="name_ar">جلاند</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">gland
+glands
+cable gland
+جلاند
+غلاند
+جلاندات</field>
+        </record>
+        <record id="term_product_type_cable_lug" model="construction.finder.term">
+            <field name="name">cable lug</field>
+            <field name="name_ar">كوس</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">lug
+lugs
+cable lug
+terminal
+terminals
+كوس
+كوسة
+كوسه
+طرف
+اطراف</field>
+        </record>
+        <record id="term_product_type_cable_tie" model="construction.finder.term">
+            <field name="name">cable tie</field>
+            <field name="name_ar">رباط كابل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">cable tie
+cable ties
+zip tie
+رباط
+رباط كابل
+ربطة
+ربطه
+ربطات</field>
+        </record>
+        <record id="term_product_type_insulation_tape" model="construction.finder.term">
+            <field name="name">insulation tape</field>
+            <field name="name_ar">شريط لاصق</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">tape
+insulation tape
+pvc tape
+شريط
+شريط لاصق
+شريط عزل
+لزيق
+اصق</field>
+        </record>
+        <record id="term_product_type_contactor" model="construction.finder.term">
+            <field name="name">contactor</field>
+            <field name="name_ar">كونتاكتور</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">contactor
+contactors
+كونتاكتور
+كونتكتور
+كنتاكتور</field>
+        </record>
+        <record id="term_product_type_relay" model="construction.finder.term">
+            <field name="name">relay</field>
+            <field name="name_ar">ريلاي</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">relay
+relays
+ريلاي
+ريليه
+ريلي</field>
+        </record>
+        <record id="term_product_type_timer" model="construction.finder.term">
+            <field name="name">timer</field>
+            <field name="name_ar">تايمر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">timer
+timers
+تايمر
+مؤقت</field>
+        </record>
+        <record id="term_product_type_fan" model="construction.finder.term">
+            <field name="name">fan</field>
+            <field name="name_ar">مروحة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">fan
+fans
+exhaust fan
+extract fan
+مروحة
+مروحه
+مراوح
+شفاط
+شفاطات</field>
+        </record>
+        <record id="term_product_type_duct" model="construction.finder.term">
+            <field name="name">duct</field>
+            <field name="name_ar">دكت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">duct
+ducts
+ducting
+ductwork
+دكت
+داكت
+دكتات
+مجرى هواء
+مجاري هواء</field>
+        </record>
+        <record id="term_product_type_flexible_duct" model="construction.finder.term">
+            <field name="name">flexible duct</field>
+            <field name="name_ar">دكت مرن</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">flexible duct
+flex duct
+flexible
+flex
+دكت مرن
+دكت فلكسبل
+فلكسبل
+فلكس
+مرن</field>
+        </record>
+        <record id="term_product_type_damper" model="construction.finder.term">
+            <field name="name">damper</field>
+            <field name="name_ar">دامبر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">damper
+dampers
+vcd
+fire damper
+دامبر
+دمبر
+دامبرات</field>
+        </record>
+        <record id="term_product_type_diffuser" model="construction.finder.term">
+            <field name="name">diffuser</field>
+            <field name="name_ar">ديفيوزر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">diffuser
+diffusers
+ديفيوزر
+دفيوزر
+ديفيوسر
+ناشر هواء</field>
+        </record>
+        <record id="term_product_type_grille" model="construction.finder.term">
+            <field name="name">grille</field>
+            <field name="name_ar">جريل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">grille
+grilles
+grill
+grills
+register
+جريل
+جريلة
+جريله
+جرل
+شبك هواء</field>
+        </record>
+        <record id="term_product_type_ahu" model="construction.finder.term">
+            <field name="name">ahu</field>
+            <field name="name_ar">وحدة مناولة هواء</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">ahu
+ahus
+air handling unit
+وحدة مناولة
+وحده مناوله</field>
+        </record>
+        <record id="term_product_type_fcu" model="construction.finder.term">
+            <field name="name">fcu</field>
+            <field name="name_ar">وحدة ملف مروحة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">fcu
+fcus
+fan coil
+fan coil unit
+فان كويل
+وحدة ملف</field>
+        </record>
+        <record id="term_product_type_chiller" model="construction.finder.term">
+            <field name="name">chiller</field>
+            <field name="name_ar">تشيلر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">chiller
+chillers
+تشيلر
+تشلر
+شيلر</field>
+        </record>
+        <record id="term_product_type_split_unit" model="construction.finder.term">
+            <field name="name">split unit</field>
+            <field name="name_ar">سبليت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">split
+split unit
+split ac
+ac unit
+سبليت
+سبلت
+مكيف
+مكيفات
+مكيف سبليت</field>
+        </record>
+        <record id="term_product_type_pump" model="construction.finder.term">
+            <field name="name">pump</field>
+            <field name="name_ar">مضخة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">pump
+pumps
+مضخة
+مضخه
+مضخات
+طرمبة
+طرمبه
+طلمبة</field>
+        </record>
+        <record id="term_product_type_insulation" model="construction.finder.term">
+            <field name="name">insulation</field>
+            <field name="name_ar">عازل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">insulation
+insulating
+thermal insulation
+rockwool
+rock wool
+glass wool
+armaflex
+عزل
+عازل
+عوازل
+صوف صخري
+صوف زجاجي
+ارمافلكس</field>
+        </record>
+        <record id="term_product_type_hanger" model="construction.finder.term">
+            <field name="name">hanger</field>
+            <field name="name_ar">حمالة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">hanger
+hangers
+support
+supports
+bracket
+brackets
+حمالة
+حماله
+حمالات
+دعامة
+دعامه
+دعامات
+براكيت
+سبورت</field>
+        </record>
+        <record id="term_product_type_flange" model="construction.finder.term">
+            <field name="name">flange</field>
+            <field name="name_ar">فلنجة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">flange
+flanges
+فلنجة
+فلنجه
+فلنجات
+فلانج</field>
+        </record>
+        <record id="term_product_type_thermostat" model="construction.finder.term">
+            <field name="name">thermostat</field>
+            <field name="name_ar">ثرموستات</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">thermostat
+thermostats
+ثرموستات
+ترموستات
+منظم حرارة</field>
+        </record>
+        <record id="term_product_type_refrigerant" model="construction.finder.term">
+            <field name="name">refrigerant</field>
+            <field name="name_ar">فريون</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">refrigerant
+gas
+freon
+فريون
+غاز تبريد
+غاز</field>
+        </record>
+        <record id="term_product_type_pipe" model="construction.finder.term">
+            <field name="name">pipe</field>
+            <field name="name_ar">ماسورة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">pipe
+pipes
+piping
+tube
+tubes
+tubing
+ماسورة
+ماسوره
+مواسير
+انبوب
+انابيب
+بايب
+بوري</field>
+        </record>
+        <record id="term_product_type_elbow" model="construction.finder.term">
+            <field name="name">elbow</field>
+            <field name="name_ar">كوع</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">elbow
+elbows
+bend
+bends
+كوع
+كوعة
+كوعه
+كيعان
+اكواع
+زاوية
+زاويه</field>
+        </record>
+        <record id="term_product_type_tee" model="construction.finder.term">
+            <field name="name">tee</field>
+            <field name="name_ar">تي</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">tee
+tees
+t piece
+تي
+تى
+توزيعة
+توزيعه
+مفرق
+مفرق ثلاثي</field>
+        </record>
+        <record id="term_product_type_reducer" model="construction.finder.term">
+            <field name="name">reducer</field>
+            <field name="name_ar">ريديوسر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">reducer
+reducers
+reducing
+ريديوسر
+ريدوسر
+نقاص
+مخفض
+تصغيرة
+تصغيره</field>
+        </record>
+        <record id="term_product_type_coupling" model="construction.finder.term">
+            <field name="name">coupling</field>
+            <field name="name_ar">وصلة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">coupling
+couplings
+coupler
+socket
+union
+وصلة
+وصله
+وصلات
+كوبلنج
+كبلنج
+جلبة
+جلبه</field>
+        </record>
+        <record id="term_product_type_fitting" model="construction.finder.term">
+            <field name="name">fitting</field>
+            <field name="name_ar">فتنج</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">fitting
+fittings
+فتنج
+فيتنج
+فتنجات
+قطع توصيل
+قطع غيار
+توصيلات</field>
+        </record>
+        <record id="term_product_type_valve" model="construction.finder.term">
+            <field name="name">valve</field>
+            <field name="name_ar">محبس</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">valve
+valves
+gate valve
+ball valve
+check valve
+محبس
+محابس
+بلف
+بلوف
+صمام
+صمامات
+فالف</field>
+        </record>
+        <record id="term_product_type_trap" model="construction.finder.term">
+            <field name="name">trap</field>
+            <field name="name_ar">سيفون</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">trap
+traps
+p trap
+s trap
+سيفون
+سيفونات
+مصيدة
+مصيده</field>
+        </record>
+        <record id="term_product_type_drain" model="construction.finder.term">
+            <field name="name">drain</field>
+            <field name="name_ar">صرف</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">drain
+drains
+floor drain
+floor trap
+صرف
+مصرف
+بلاعة
+بلاعه
+بلاليع
+بالوعة
+بالوعه
+مصارف</field>
+        </record>
+        <record id="term_product_type_water_tank" model="construction.finder.term">
+            <field name="name">water tank</field>
+            <field name="name_ar">خزان</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">tank
+tanks
+water tank
+خزان
+خزانات
+تنك
+تنكة
+تنكه</field>
+        </record>
+        <record id="term_product_type_water_heater" model="construction.finder.term">
+            <field name="name">water heater</field>
+            <field name="name_ar">سخان</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">water heater
+heater
+heaters
+geyser
+سخان
+سخانات
+سخان ماء
+بويلر</field>
+        </record>
+        <record id="term_product_type_sanitary_ware" model="construction.finder.term">
+            <field name="name">sanitary ware</field>
+            <field name="name_ar">أدوات صحية</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">sanitary ware
+sanitaryware
+wc
+toilet
+water closet
+basin
+wash basin
+sink
+bidet
+urinal
+ادوات صحية
+ادوات صحيه
+مرحاض
+كرسي
+مغسلة
+مغسله
+حوض
+احواض
+كرسي افرنجي</field>
+        </record>
+        <record id="term_product_type_mixer" model="construction.finder.term">
+            <field name="name">mixer</field>
+            <field name="name_ar">خلاط</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">mixer
+mixers
+faucet
+tap
+taps
+خلاط
+خلاطات
+حنفية
+حنفيه
+صنبور
+حنفيات</field>
+        </record>
+        <record id="term_product_type_clamp" model="construction.finder.term">
+            <field name="name">clamp</field>
+            <field name="name_ar">كلمب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">clamp
+clamps
+pipe clamp
+كلمب
+كلامب
+كلمبات
+مشبك
+مشابك
+قمطة
+قمطه</field>
+        </record>
+        <record id="term_product_type_hose" model="construction.finder.term">
+            <field name="name">hose</field>
+            <field name="name_ar">خرطوم</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">hose
+hoses
+خرطوم
+خراطيم
+بربيش
+برابيش
+لي</field>
+        </record>
+        <record id="term_product_type_manhole" model="construction.finder.term">
+            <field name="name">manhole</field>
+            <field name="name_ar">منهول</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">manhole
+manholes
+manhole cover
+منهول
+منهولات
+غرفة تفتيش
+غرفه تفتيش</field>
+        </record>
+        <record id="term_product_type_cement" model="construction.finder.term">
+            <field name="name">cement</field>
+            <field name="name_ar">إسمنت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">cement
+opc
+src
+اسمنت
+سمنت
+شمنتو</field>
+        </record>
+        <record id="term_product_type_concrete" model="construction.finder.term">
+            <field name="name">concrete</field>
+            <field name="name_ar">خرسانة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">concrete
+ready mix
+readymix
+rmc
+خرسانة
+خرسانه
+باطون
+بيتون
+خلطة جاهزة</field>
+        </record>
+        <record id="term_product_type_block" model="construction.finder.term">
+            <field name="name">block</field>
+            <field name="name_ar">بلوك</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">block
+blocks
+hollow block
+solid block
+بلوك
+بلوكات
+بلوكة
+بلوكه
+طوب اسمنتي</field>
+        </record>
+        <record id="term_product_type_brick" model="construction.finder.term">
+            <field name="name">brick</field>
+            <field name="name_ar">طوب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">brick
+bricks
+طوب
+طابوق
+قرميد
+اجر</field>
+        </record>
+        <record id="term_product_type_sand" model="construction.finder.term">
+            <field name="name">sand</field>
+            <field name="name_ar">رمل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">sand
+رمل
+رمول
+رملة
+رمله</field>
+        </record>
+        <record id="term_product_type_aggregate" model="construction.finder.term">
+            <field name="name">aggregate</field>
+            <field name="name_ar">حصى</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">aggregate
+aggregates
+gravel
+crushed stone
+حصى
+حصمة
+حصمه
+بحص
+زلط
+كسارة
+كسر</field>
+        </record>
+        <record id="term_product_type_rebar" model="construction.finder.term">
+            <field name="name">rebar</field>
+            <field name="name_ar">حديد تسليح</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">rebar
+rebars
+reinforcement bar
+reinforcing bar
+deformed bar
+steel bar
+حديد تسليح
+حديد
+شيش
+قضبان</field>
+        </record>
+        <record id="term_product_type_steel" model="construction.finder.term">
+            <field name="name">steel</field>
+            <field name="name_ar">حديد</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">steel
+ms
+mild steel
+structural steel
+فولاذ
+ستيل
+حديد مشغول</field>
+        </record>
+        <record id="term_product_type_mesh" model="construction.finder.term">
+            <field name="name">mesh</field>
+            <field name="name_ar">شبك</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">mesh
+wire mesh
+brc
+reinforcement mesh
+شبك
+شبك حديد
+شبكة
+شبكه
+مش</field>
+        </record>
+        <record id="term_product_type_formwork" model="construction.finder.term">
+            <field name="name">formwork</field>
+            <field name="name_ar">شدة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">formwork
+shuttering
+form work
+شدة
+شده
+شدات
+قوالب
+طوبار</field>
+        </record>
+        <record id="term_product_type_scaffolding" model="construction.finder.term">
+            <field name="name">scaffolding</field>
+            <field name="name_ar">سقالة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">scaffolding
+scaffold
+سقالة
+سقاله
+سقالات
+سكافولد
+اسكافولد</field>
+        </record>
+        <record id="term_product_type_waterproofing" model="construction.finder.term">
+            <field name="name">waterproofing</field>
+            <field name="name_ar">عزل مائي</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">waterproofing
+water proofing
+membrane
+bitumen
+عزل مائي
+عزل ماء
+ممبرين
+ممبران
+بيتومين
+زفت
+قار</field>
+        </record>
+        <record id="term_product_type_gypsum_board" model="construction.finder.term">
+            <field name="name">gypsum board</field>
+            <field name="name_ar">لوح جبس</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">gypsum board
+gypsum boards
+gypsum
+plasterboard
+drywall
+جبس
+جبسم
+جبس بورد
+لوح جبس
+الواح جبس
+جبسن بورد</field>
+        </record>
+        <record id="term_product_type_cement_board" model="construction.finder.term">
+            <field name="name">cement board</field>
+            <field name="name_ar">لوح إسمنتي</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">cement board
+cement boards
+fibre cement
+fiber cement
+لوح اسمنتي
+الواح اسمنتية
+اسمنت بورد
+سمنت بورد</field>
+        </record>
+        <record id="term_product_type_sheet" model="construction.finder.term">
+            <field name="name">sheet</field>
+            <field name="name_ar">لوح</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">sheet
+sheets
+board
+boards
+panel
+panels
+plate
+plates
+لوح
+الواح
+صاج
+صفيحة
+صفيحه
+بليت</field>
+        </record>
+        <record id="term_product_type_screw" model="construction.finder.term">
+            <field name="name">screw</field>
+            <field name="name_ar">برغي</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">screw
+screws
+self tapping
+برغي
+براغي
+برغى
+قلاووظ
+قلاوظ
+مسمار برغي</field>
+        </record>
+        <record id="term_product_type_anchor" model="construction.finder.term">
+            <field name="name">anchor</field>
+            <field name="name_ar">أنكر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">anchor
+anchors
+anchor bolt
+anchor bolts
+expansion bolt
+chemical anchor
+انكر
+انكور
+انكرات
+برغي تثبيت
+براغي تثبيت
+فيشر
+فيشة</field>
+        </record>
+        <record id="term_product_type_bolt" model="construction.finder.term">
+            <field name="name">bolt</field>
+            <field name="name_ar">بولت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">bolt
+bolts
+بولت
+بولطة
+بولطه
+بولطات
+جوز</field>
+        </record>
+        <record id="term_product_type_nut" model="construction.finder.term">
+            <field name="name">nut</field>
+            <field name="name_ar">صامولة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">nut
+nuts
+صامولة
+صاموله
+صواميل
+عزقة
+عزقه</field>
+        </record>
+        <record id="term_product_type_washer" model="construction.finder.term">
+            <field name="name">washer</field>
+            <field name="name_ar">وردة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">washer
+washers
+وردة
+ورده
+وردات
+رونديلة
+رونديله</field>
+        </record>
+        <record id="term_product_type_nail" model="construction.finder.term">
+            <field name="name">nail</field>
+            <field name="name_ar">مسمار</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">nail
+nails
+مسمار
+مسامير</field>
+        </record>
+        <record id="term_product_type_sealant" model="construction.finder.term">
+            <field name="name">sealant</field>
+            <field name="name_ar">سيلانت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">sealant
+sealants
+silicone
+silicon
+caulk
+سيلانت
+سليكون
+سيليكون
+مانع تسرب</field>
+        </record>
+        <record id="term_product_type_adhesive" model="construction.finder.term">
+            <field name="name">adhesive</field>
+            <field name="name_ar">لاصق</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">adhesive
+adhesives
+glue
+glues
+epoxy
+لاصق
+لواصق
+غراء
+غرا
+صمغ
+ايبوكسي</field>
+        </record>
+        <record id="term_product_type_paint" model="construction.finder.term">
+            <field name="name">paint</field>
+            <field name="name_ar">دهان</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">paint
+paints
+emulsion
+enamel
+coating
+coatings
+دهان
+دهانات
+بوية
+بويه
+صبغ
+طلاء
+بويا</field>
+        </record>
+        <record id="term_product_type_primer" model="construction.finder.term">
+            <field name="name">primer</field>
+            <field name="name_ar">برايمر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">primer
+primers
+undercoat
+sealer
+برايمر
+اساس
+بريمر
+دهان اساس</field>
+        </record>
+        <record id="term_product_type_tile" model="construction.finder.term">
+            <field name="name">tile</field>
+            <field name="name_ar">بلاط</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">tile
+tiles
+ceramic
+porcelain
+بلاط
+بلاطة
+بلاطه
+سيراميك
+بورسلان
+بورسلين</field>
+        </record>
+        <record id="term_product_type_marble" model="construction.finder.term">
+            <field name="name">marble</field>
+            <field name="name_ar">رخام</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">marble
+رخام
+مرمر</field>
+        </record>
+        <record id="term_product_type_granite" model="construction.finder.term">
+            <field name="name">granite</field>
+            <field name="name_ar">غرانيت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">granite
+غرانيت
+جرانيت</field>
+        </record>
+        <record id="term_product_type_flooring" model="construction.finder.term">
+            <field name="name">flooring</field>
+            <field name="name_ar">أرضيات</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">flooring
+floor
+vinyl
+parquet
+laminate flooring
+ارضية
+ارضيه
+ارضيات
+باركيه
+فينيل</field>
+        </record>
+        <record id="term_product_type_plaster" model="construction.finder.term">
+            <field name="name">plaster</field>
+            <field name="name_ar">لياسة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">plaster
+plastering
+render
+putty
+لياسة
+لياسه
+قصارة
+قصاره
+معجون
+بطانة</field>
+        </record>
+        <record id="term_product_type_grout" model="construction.finder.term">
+            <field name="name">grout</field>
+            <field name="name_ar">جراوت</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">grout
+grouting
+جراوت
+ترويبة
+ترويبه</field>
+        </record>
+        <record id="term_product_type_admixture" model="construction.finder.term">
+            <field name="name">admixture</field>
+            <field name="name_ar">إضافات خرسانة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">admixture
+admixtures
+plasticizer
+superplasticizer
+اضافات
+اضافة خرسانة
+ملدن
+ملدنات</field>
+        </record>
+        <record id="term_product_type_curing_compound" model="construction.finder.term">
+            <field name="name">curing compound</field>
+            <field name="name_ar">مركب معالجة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">curing compound
+curing
+معالجة
+معالجه
+مركب معالجة</field>
+        </record>
+        <record id="term_product_type_geotextile" model="construction.finder.term">
+            <field name="name">geotextile</field>
+            <field name="name_ar">جيوتكستايل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">geotextile
+geo textile
+جيوتكستايل
+جيوتكستيل</field>
+        </record>
+        <record id="term_product_type_polythene_sheet" model="construction.finder.term">
+            <field name="name">polythene sheet</field>
+            <field name="name_ar">نايلون</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">polythene
+polythene sheet
+polyethylene sheet
+plastic sheet
+نايلون
+بولي ايثيلين
+مشمع
+شادر</field>
+        </record>
+        <record id="term_product_type_expansion_joint" model="construction.finder.term">
+            <field name="name">expansion joint</field>
+            <field name="name_ar">فاصل تمدد</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">expansion joint
+expansion joints
+فاصل تمدد
+فواصل تمدد
+فاصل</field>
+        </record>
+        <record id="term_product_type_helmet" model="construction.finder.term">
+            <field name="name">helmet</field>
+            <field name="name_ar">خوذة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">helmet
+helmets
+hard hat
+safety helmet
+خوذة
+خوذه
+خوذ
+خوزة</field>
+        </record>
+        <record id="term_product_type_safety_shoes" model="construction.finder.term">
+            <field name="name">safety shoes</field>
+            <field name="name_ar">حذاء سلامة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">safety shoes
+safety boots
+boots
+حذاء سلامة
+حذاء
+بوط
+بوت
+جزمة
+جزمه</field>
+        </record>
+        <record id="term_product_type_gloves" model="construction.finder.term">
+            <field name="name">gloves</field>
+            <field name="name_ar">قفازات</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">gloves
+glove
+قفاز
+قفازات
+كفوف
+كف</field>
+        </record>
+        <record id="term_product_type_safety_vest" model="construction.finder.term">
+            <field name="name">safety vest</field>
+            <field name="name_ar">سترة سلامة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">vest
+vests
+safety vest
+reflective vest
+سترة
+ستره
+فيست
+جيليه
+سترة عاكسة</field>
+        </record>
+        <record id="term_product_type_safety_harness" model="construction.finder.term">
+            <field name="name">safety harness</field>
+            <field name="name_ar">حزام أمان</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">harness
+harnesses
+safety harness
+حزام امان
+حزام
+هارنس</field>
+        </record>
+        <record id="term_product_type_safety_goggles" model="construction.finder.term">
+            <field name="name">safety goggles</field>
+            <field name="name_ar">نظارات</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">goggles
+safety glasses
+glasses
+نظارة
+نظاره
+نظارات
+نظارة سلامة</field>
+        </record>
+        <record id="term_product_type_door" model="construction.finder.term">
+            <field name="name">door</field>
+            <field name="name_ar">باب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">door
+doors
+door leaf
+leaf
+leaves
+باب
+ابواب
+ضلفة
+ضلفه
+درفة
+درفه
+بيبان</field>
+        </record>
+        <record id="term_product_type_door_frame" model="construction.finder.term">
+            <field name="name">door frame</field>
+            <field name="name_ar">إطار باب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">door frame
+frame
+frames
+jamb
+اطار
+اطارات
+فريم
+حلق
+حلوق
+كادر
+برواز
+حلق باب</field>
+        </record>
+        <record id="term_product_type_window" model="construction.finder.term">
+            <field name="name">window</field>
+            <field name="name_ar">شباك</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">window
+windows
+شباك
+شبابيك
+نافذة
+نافذه
+نوافذ
+طاقة
+طاقه</field>
+        </record>
+        <record id="term_product_type_plywood" model="construction.finder.term">
+            <field name="name">plywood</field>
+            <field name="name_ar">كونتر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">plywood
+ply
+كونتر
+خشب كونتر
+كونتر بلاك
+بلايوود
+بلاي وود
+ابلكاش
+ابلكاج</field>
+        </record>
+        <record id="term_product_type_mdf" model="construction.finder.term">
+            <field name="name">mdf</field>
+            <field name="name_ar">MDF</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">mdf
+mdf board
+ام دي اف
+ام دي إف
+إم دي إف
+خشب mdf</field>
+        </record>
+        <record id="term_product_type_hdf" model="construction.finder.term">
+            <field name="name">hdf</field>
+            <field name="name_ar">HDF</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">hdf
+hdf board
+اتش دي اف
+إتش دي إف</field>
+        </record>
+        <record id="term_product_type_veneer" model="construction.finder.term">
+            <field name="name">veneer</field>
+            <field name="name_ar">قشرة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">veneer
+veneers
+قشرة
+قشره
+قشرة خشب
+فينير
+فنير</field>
+        </record>
+        <record id="term_product_type_timber" model="construction.finder.term">
+            <field name="name">timber</field>
+            <field name="name_ar">خشب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">timber
+lumber
+wood
+خشب
+اخشاب
+خشبة
+خشبه
+مراين
+مرين
+عوارض</field>
+        </record>
+        <record id="term_product_type_edge_band" model="construction.finder.term">
+            <field name="name">edge band</field>
+            <field name="name_ar">إيدج باند</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">edge band
+edge banding
+edging
+edgeband
+ايدج
+ايدج باند
+شريط حواف
+حواف
+كنارة</field>
+        </record>
+        <record id="term_product_type_architrave" model="construction.finder.term">
+            <field name="name">architrave</field>
+            <field name="name_ar">أرشتريف</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">architrave
+architraves
+ارشتريف
+ارشيتريف
+كورنيش باب
+برواز</field>
+        </record>
+        <record id="term_product_type_beading" model="construction.finder.term">
+            <field name="name">beading</field>
+            <field name="name_ar">بيدنج</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">beading
+bead
+beads
+moulding
+molding
+بيدنج
+بيدينج
+زخرفة
+كرانيش
+كرنيش</field>
+        </record>
+        <record id="term_product_type_hinge" model="construction.finder.term">
+            <field name="name">hinge</field>
+            <field name="name_ar">مفصلة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">hinge
+hinges
+مفصلة
+مفصله
+مفصلات
+مفاصل
+هنج
+بلى</field>
+        </record>
+        <record id="term_product_type_lock" model="construction.finder.term">
+            <field name="name">lock</field>
+            <field name="name_ar">قفل</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">lock
+locks
+lockset
+mortise lock
+قفل
+اقفال
+كالون
+كالونات
+كالن
+قفل باب</field>
+        </record>
+        <record id="term_product_type_handle" model="construction.finder.term">
+            <field name="name">handle</field>
+            <field name="name_ar">مقبض</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">handle
+handles
+lever
+knob
+knobs
+مقبض
+مقابض
+اكرة
+اكره
+هاندل
+يد باب
+كبشة
+كبشه</field>
+        </record>
+        <record id="term_product_type_door_closer" model="construction.finder.term">
+            <field name="name">door closer</field>
+            <field name="name_ar">غلاق باب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">door closer
+closer
+closers
+غلاق
+غلاق باب
+كلوزر
+دور كلوزر
+مسكة رجوع</field>
+        </record>
+        <record id="term_product_type_door_stopper" model="construction.finder.term">
+            <field name="name">door stopper</field>
+            <field name="name_ar">مصد باب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">door stopper
+stopper
+stoppers
+door stop
+مصد
+مصد باب
+ستوبر
+مسكة باب</field>
+        </record>
+        <record id="term_product_type_glass" model="construction.finder.term">
+            <field name="name">glass</field>
+            <field name="name_ar">زجاج</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">glass
+glazing
+زجاج
+قزاز
+جام
+بلور
+زجاجة</field>
+        </record>
+        <record id="term_product_type_wood_glue" model="construction.finder.term">
+            <field name="name">wood glue</field>
+            <field name="name_ar">غراء خشب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">wood glue
+pva
+pva glue
+pu glue
+polyurethane glue
+غراء خشب
+غرا خشب
+غراء ابيض
+غرا ابيض
+بي يو</field>
+        </record>
+        <record id="term_product_type_lacquer" model="construction.finder.term">
+            <field name="name">lacquer</field>
+            <field name="name_ar">لكر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">lacquer
+lacquers
+varnish
+clear coat
+لكر
+لاكر
+ورنيش
+فرنيش
+لكيه</field>
+        </record>
+        <record id="term_product_type_wood_stain" model="construction.finder.term">
+            <field name="name">wood stain</field>
+            <field name="name_ar">صبغة خشب</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">stain
+wood stain
+صبغة خشب
+صبغه خشب
+ستين
+ملون خشب</field>
+        </record>
+        <record id="term_product_type_sandpaper" model="construction.finder.term">
+            <field name="name">sandpaper</field>
+            <field name="name_ar">ورق زجاج</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">sandpaper
+sand paper
+abrasive
+abrasives
+ورق زجاج
+ورق صنفرة
+صنفرة
+صنفره
+ورق قزاز</field>
+        </record>
+        <record id="term_product_type_cnc_bit" model="construction.finder.term">
+            <field name="name">cnc bit</field>
+            <field name="name_ar">ريشة CNC</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">cnc bit
+router bit
+cutter
+cutters
+end mill
+ريشة
+ريشه
+ريش
+سكين
+سكاكين
+بنطة
+بنطه</field>
+        </record>
+        <record id="term_product_type_saw_blade" model="construction.finder.term">
+            <field name="name">saw blade</field>
+            <field name="name_ar">قرص منشار</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">saw blade
+blade
+blades
+قرص منشار
+شفرة
+شفره
+شفرات
+منشار
+قرص</field>
+        </record>
+        <record id="term_product_type_louver" model="construction.finder.term">
+            <field name="name">louver</field>
+            <field name="name_ar">لوفر</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">louver
+louvre
+louvers
+لوفر
+شيش
+ابجور
+شراعة
+شراعه</field>
+        </record>
+        <record id="term_product_type_skirting" model="construction.finder.term">
+            <field name="name">skirting</field>
+            <field name="name_ar">نعلة</field>
+            <field name="kind">product_type</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">skirting
+skirting board
+نعلة
+نعله
+وزرة
+وزره
+سكيرتنج</field>
+        </record>
+        <record id="term_material_copper" model="construction.finder.term">
+            <field name="name">copper</field>
+            <field name="name_ar">نحاس</field>
+            <field name="kind">material</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">copper
+cu
+نحاس
+نحاسي
+نحاسية
+كوبر</field>
+        </record>
+        <record id="term_material_aluminium" model="construction.finder.term">
+            <field name="name">aluminium</field>
+            <field name="name_ar">ألمنيوم</field>
+            <field name="kind">material</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">aluminium
+aluminum
+alu
+al
+المنيوم
+الومنيوم
+الامنيوم
+المونيوم</field>
+        </record>
+        <record id="term_material_pvc" model="construction.finder.term">
+            <field name="name">pvc</field>
+            <field name="name_ar">PVC</field>
+            <field name="kind">material</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">pvc
+بي في سي
+بي فى سي
+بلاستيك</field>
+        </record>
+        <record id="term_material_upvc" model="construction.finder.term">
+            <field name="name">upvc</field>
+            <field name="name_ar">UPVC</field>
+            <field name="kind">material</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">upvc
+u-pvc
+u pvc
+يو بي في سي
+يو بي في سى</field>
+        </record>
+        <record id="term_material_cpvc" model="construction.finder.term">
+            <field name="name">cpvc</field>
+            <field name="name_ar">CPVC</field>
+            <field name="kind">material</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">cpvc
+c-pvc
+c pvc
+سي بي في سي</field>
+        </record>
+        <record id="term_material_ppr" model="construction.finder.term">
+            <field name="name">ppr</field>
+            <field name="name_ar">PPR</field>
+            <field name="kind">material</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">ppr
+pp-r
+pp r
+بي بي ار
+بي بي آر
+بي بي أر</field>
+        </record>
+        <record id="term_material_hdpe" model="construction.finder.term">
+            <field name="name">hdpe</field>
+            <field name="name_ar">HDPE</field>
+            <field name="kind">material</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">hdpe
+pe
+polyethylene
+اتش دي بي اي
+بولي ايثيلين</field>
+        </record>
+        <record id="term_material_galvanised" model="construction.finder.term">
+            <field name="name">galvanised</field>
+            <field name="name_ar">مجلفن</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">galvanised
+galvanized
+gi
+g.i
+g.i.
+hdg
+hot dip
+مجلفن
+مجلفنة
+مغلفن
+جلفنة
+جي اي
+جي آي
+زنك</field>
+        </record>
+        <record id="term_material_stainless_steel" model="construction.finder.term">
+            <field name="name">stainless steel</field>
+            <field name="name_ar">ستانلس</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">stainless
+stainless steel
+ss
+s.s
+ss304
+ss316
+304
+316
+ستانلس
+ستانلس ستيل
+استانلس
+ستيل</field>
+        </record>
+        <record id="term_material_mild_steel" model="construction.finder.term">
+            <field name="name">mild steel</field>
+            <field name="name_ar">حديد أسود</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">mild steel
+ms
+m.s
+black steel
+carbon steel
+حديد اسود
+اسود
+كربون</field>
+        </record>
+        <record id="term_material_cast_iron" model="construction.finder.term">
+            <field name="name">cast iron</field>
+            <field name="name_ar">حديد زهر</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">cast iron
+ci
+c.i
+حديد زهر
+زهر</field>
+        </record>
+        <record id="term_material_brass" model="construction.finder.term">
+            <field name="name">brass</field>
+            <field name="name_ar">نحاس أصفر</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">brass
+نحاس اصفر
+براس</field>
+        </record>
+        <record id="term_material_rubber" model="construction.finder.term">
+            <field name="name">rubber</field>
+            <field name="name_ar">مطاط</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">rubber
+epdm
+مطاط
+مطاطي
+كاوتش
+كاوتشوك</field>
+        </record>
+        <record id="term_material_plastic" model="construction.finder.term">
+            <field name="name">plastic</field>
+            <field name="name_ar">بلاستيك</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">plastic
+nylon
+polypropylene
+pp
+بلاستيك
+بلاستك
+نايلون</field>
+        </record>
+        <record id="term_material_polyurethane" model="construction.finder.term">
+            <field name="name">polyurethane</field>
+            <field name="name_ar">بولي يوريثان</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">polyurethane
+pu
+بولي يوريثان
+بي يو
+يوريثان</field>
+        </record>
+        <record id="term_material_fibreglass" model="construction.finder.term">
+            <field name="name">fibreglass</field>
+            <field name="name_ar">فيبرجلاس</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">fibreglass
+fiberglass
+frp
+grp
+فيبر
+فيبرجلاس
+فايبر
+فايبر جلاس</field>
+        </record>
+        <record id="term_material_wood" model="construction.finder.term">
+            <field name="name">wood</field>
+            <field name="name_ar">خشب</field>
+            <field name="kind">material</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">wooden
+timber
+wood
+خشب
+خشبي
+خشبية</field>
+        </record>
+        <record id="term_material_marine_plywood" model="construction.finder.term">
+            <field name="name">marine plywood</field>
+            <field name="name_ar">كونتر بحري</field>
+            <field name="kind">material</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">marine
+marine plywood
+marine ply
+بحري
+كونتر بحري
+مارين</field>
+        </record>
+        <record id="term_material_hardwood" model="construction.finder.term">
+            <field name="name">hardwood</field>
+            <field name="name_ar">خشب صلب</field>
+            <field name="kind">material</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">hardwood
+hard wood
+oak
+teak
+beech
+walnut
+mahogany
+ash
+خشب صلب
+بلوط
+زان
+جوز
+ماهوجني
+تيك
+سنديان</field>
+        </record>
+        <record id="term_material_softwood" model="construction.finder.term">
+            <field name="name">softwood</field>
+            <field name="name_ar">خشب لين</field>
+            <field name="kind">material</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">softwood
+soft wood
+pine
+spruce
+fir
+خشب لين
+صنوبر
+شوح
+سويد
+خشب سويد
+ابيض</field>
+        </record>
+        <record id="term_material_melamine" model="construction.finder.term">
+            <field name="name">melamine</field>
+            <field name="name_ar">ميلامين</field>
+            <field name="kind">material</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">melamine
+melamine faced
+mfc
+mdf melamine
+ميلامين
+ملامين
+مليمين</field>
+        </record>
+        <record id="term_material_laminate" model="construction.finder.term">
+            <field name="name">laminate</field>
+            <field name="name_ar">لامينيت</field>
+            <field name="kind">material</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">laminate
+laminated
+hpl
+formica
+لامينيت
+لامنيت
+فورمايكا
+فورميكا</field>
+        </record>
+        <record id="term_material_gypsum" model="construction.finder.term">
+            <field name="name">gypsum</field>
+            <field name="name_ar">جبس</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">gypsum
+جبس
+جبسي</field>
+        </record>
+        <record id="term_material_ceramic" model="construction.finder.term">
+            <field name="name">ceramic</field>
+            <field name="name_ar">سيراميك</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">ceramic
+سيراميك
+سيرامك
+خزف</field>
+        </record>
+        <record id="term_material_porcelain" model="construction.finder.term">
+            <field name="name">porcelain</field>
+            <field name="name_ar">بورسلان</field>
+            <field name="kind">material</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">porcelain
+porcelanato
+بورسلان
+بورسلين
+بورسلانو</field>
+        </record>
+        <record id="term_attribute_fire_rated" model="construction.finder.term">
+            <field name="name">fire rated</field>
+            <field name="name_ar">مقاوم للحريق</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">fire rated
+fire-rated
+fire resistant
+fire resisting
+fr
+frd
+fire door
+مقاوم للحريق
+مقاوم حريق
+ضد الحريق
+ضد حريق
+حريق
+مانع حريق</field>
+        </record>
+        <record id="term_attribute_acoustic" model="construction.finder.term">
+            <field name="name">acoustic</field>
+            <field name="name_ar">عازل صوت</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">acoustic
+acoustical
+sound proof
+soundproof
+sound insulated
+عازل صوت
+عازل للصوت
+صوتي
+ضد الصوت
+كاتم صوت</field>
+        </record>
+        <record id="term_attribute_flush" model="construction.finder.term">
+            <field name="name">flush</field>
+            <field name="name_ar">مصمت</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">flush
+flush door
+مصمت
+فلش
+فلاش
+سادة
+ساده</field>
+        </record>
+        <record id="term_attribute_panel_door" model="construction.finder.term">
+            <field name="name">panel door</field>
+            <field name="name_ar">باب حشوات</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">panelled
+paneled
+panel door
+حشوات
+حشوة
+حشوه
+مقشط</field>
+        </record>
+        <record id="term_attribute_sliding" model="construction.finder.term">
+            <field name="name">sliding</field>
+            <field name="name_ar">سحاب</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">sliding
+slide
+سحاب
+منزلق
+سلايدنج
+سلايد</field>
+        </record>
+        <record id="term_attribute_double_glazed" model="construction.finder.term">
+            <field name="name">double glazed</field>
+            <field name="name_ar">زجاج مزدوج</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">double glazed
+double glazing
+dgu
+igu
+insulated glass
+زجاج مزدوج
+دبل
+مزدوج
+طبقتين</field>
+        </record>
+        <record id="term_attribute_tempered" model="construction.finder.term">
+            <field name="name">tempered</field>
+            <field name="name_ar">مقسى</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">tempered
+toughened
+مقسى
+مقسي
+سيكوريت
+تمبرد</field>
+        </record>
+        <record id="term_attribute_laminated_glass" model="construction.finder.term">
+            <field name="name">laminated glass</field>
+            <field name="name_ar">زجاج مصفح</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">wood</field>
+            <field name="synonyms">laminated glass
+lamination
+مصفح
+لامينيتد</field>
+        </record>
+        <record id="term_attribute_moisture_resistant" model="construction.finder.term">
+            <field name="name">moisture resistant</field>
+            <field name="name_ar">مقاوم للرطوبة</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">moisture resistant
+moisture resisting
+mr
+water resistant
+waterproof
+wr
+مقاوم للرطوبة
+مقاوم رطوبة
+مقاوم للماء
+مقاوم ماء
+ضد الرطوبة
+ضد الماء
+اخضر
+رطوبة</field>
+        </record>
+        <record id="term_attribute_heavy_duty" model="construction.finder.term">
+            <field name="name">heavy duty</field>
+            <field name="name_ar">ثقيل</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">heavy duty
+hd
+heavy
+ثقيل
+ثقيلة
+ثقيله
+هيفي</field>
+        </record>
+        <record id="term_attribute_armoured" model="construction.finder.term">
+            <field name="name">armoured</field>
+            <field name="name_ar">مدرع</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">armoured
+armored
+swa
+sta
+مدرع
+مدرعة
+مدرعه
+مسلح
+ارمورد</field>
+        </record>
+        <record id="term_attribute_flexible" model="construction.finder.term">
+            <field name="name">flexible</field>
+            <field name="name_ar">مرن</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">flexible
+flex
+مرن
+مرنة
+مرنه
+فلكس
+فلكسبل
+لين</field>
+        </record>
+        <record id="term_attribute_single_core" model="construction.finder.term">
+            <field name="name">single core</field>
+            <field name="name_ar">كور واحد</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">single core
+single
+1core
+1c
+كور واحد
+سنجل
+سنغل
+مفرد</field>
+        </record>
+        <record id="term_attribute_multi_core" model="construction.finder.term">
+            <field name="name">multi core</field>
+            <field name="name_ar">متعدد الكور</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">multi core
+multicore
+multi-core
+متعدد
+ملتي</field>
+        </record>
+        <record id="term_attribute_xlpe" model="construction.finder.term">
+            <field name="name">xlpe</field>
+            <field name="name_ar">XLPE</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">xlpe
+cross linked
+اكس ال بي اي
+إكس إل بي إي</field>
+        </record>
+        <record id="term_attribute_lszh" model="construction.finder.term">
+            <field name="name">lszh</field>
+            <field name="name_ar">LSZH</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">lszh
+ls0h
+lsoh
+low smoke
+halogen free
+ال اس زد اتش</field>
+        </record>
+        <record id="term_attribute_weatherproof" model="construction.finder.term">
+            <field name="name">weatherproof</field>
+            <field name="name_ar">مقاوم للجو</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">weatherproof
+weather proof
+wp
+ip65
+ip66
+ip67
+outdoor
+مقاوم للجو
+خارجي
+للخارج
+ضد الماء</field>
+        </record>
+        <record id="term_attribute_perforated" model="construction.finder.term">
+            <field name="name">perforated</field>
+            <field name="name_ar">مثقب</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">electrical</field>
+            <field name="synonyms">perforated
+perf
+مثقب
+مثقبة
+مثقبه
+مخرم</field>
+        </record>
+        <record id="term_attribute_insulated" model="construction.finder.term">
+            <field name="name">insulated</field>
+            <field name="name_ar">معزول</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">insulated
+pre-insulated
+preinsulated
+معزول
+معزولة
+معزوله
+مع عزل</field>
+        </record>
+        <record id="term_attribute_round" model="construction.finder.term">
+            <field name="name">round</field>
+            <field name="name_ar">دائري</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">round
+circular
+spiral
+دائري
+دائرية
+مدور
+مدورة
+مدوره
+حلزوني
+سبايرل</field>
+        </record>
+        <record id="term_attribute_rectangular" model="construction.finder.term">
+            <field name="name">rectangular</field>
+            <field name="name_ar">مستطيل</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">mechanical</field>
+            <field name="synonyms">rectangular
+square
+مستطيل
+مستطيلة
+مربع
+مربعة
+مربعه</field>
+        </record>
+        <record id="term_attribute_threaded" model="construction.finder.term">
+            <field name="name">threaded</field>
+            <field name="name_ar">مسنن</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">threaded
+thread
+screwed
+bsp
+npt
+مسنن
+مسننة
+مسننه
+قلاووظ
+سنون</field>
+        </record>
+        <record id="term_attribute_socket_weld" model="construction.finder.term">
+            <field name="name">socket weld</field>
+            <field name="name_ar">لحام</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">socket weld
+butt weld
+welded
+weld
+لحام
+ملحوم
+لحيم</field>
+        </record>
+        <record id="term_attribute_pressure_rated" model="construction.finder.term">
+            <field name="name">pressure rated</field>
+            <field name="name_ar">ضغط</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">plumbing</field>
+            <field name="synonyms">pn10
+pn16
+pn20
+pn25
+class
+schedule
+sch40
+sch80
+sch
+ضغط
+كلاس
+شيدول
+سكيدول</field>
+        </record>
+        <record id="term_attribute_hollow" model="construction.finder.term">
+            <field name="name">hollow</field>
+            <field name="name_ar">مفرغ</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">hollow
+مفرغ
+مفرغة
+مفرغه
+فاضي</field>
+        </record>
+        <record id="term_attribute_solid" model="construction.finder.term">
+            <field name="name">solid</field>
+            <field name="name_ar">مصمت</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">solid
+مصمت
+مصمتة
+مصمته
+ملان</field>
+        </record>
+        <record id="term_attribute_coated" model="construction.finder.term">
+            <field name="name">coated</field>
+            <field name="name_ar">مطلي</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">coated
+powder coated
+epoxy coated
+painted
+مطلي
+مدهون
+مصبوغ
+باودر</field>
+        </record>
+        <record id="term_attribute_self_tapping" model="construction.finder.term">
+            <field name="name">self tapping</field>
+            <field name="name_ar">ذاتي التثبيت</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">self tapping
+self-tapping
+self drilling
+self-drilling
+tek
+تك
+ذاتي
+براغي تك</field>
+        </record>
+        <record id="term_attribute_countersunk" model="construction.finder.term">
+            <field name="name">countersunk</field>
+            <field name="name_ar">غاطس</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">countersunk
+csk
+flat head
+غاطس
+غاطسة
+غاطسه
+راس غاطس</field>
+        </record>
+        <record id="term_attribute_hex" model="construction.finder.term">
+            <field name="name">hex</field>
+            <field name="name_ar">سداسي</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">hex
+hexagon
+hexagonal
+hex head
+سداسي
+سداسية
+سداسيه
+راس سداسي</field>
+        </record>
+        <record id="term_attribute_white" model="construction.finder.term">
+            <field name="name">white</field>
+            <field name="name_ar">أبيض</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">white
+ابيض
+بيضاء
+بيضا</field>
+        </record>
+        <record id="term_attribute_black" model="construction.finder.term">
+            <field name="name">black</field>
+            <field name="name_ar">أسود</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">black
+اسود
+سوداء
+سودا</field>
+        </record>
+        <record id="term_attribute_grey" model="construction.finder.term">
+            <field name="name">grey</field>
+            <field name="name_ar">رمادي</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">grey
+gray
+رمادي
+رمادية
+رماديه
+سكني</field>
+        </record>
+        <record id="term_attribute_interior" model="construction.finder.term">
+            <field name="name">interior</field>
+            <field name="name_ar">داخلي</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">interior
+internal
+indoor
+داخلي
+داخلية
+داخليه
+للداخل</field>
+        </record>
+        <record id="term_attribute_exterior" model="construction.finder.term">
+            <field name="name">exterior</field>
+            <field name="name_ar">خارجي</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">civil</field>
+            <field name="synonyms">exterior
+external
+خارجي
+خارجية
+خارجيه
+للخارج</field>
+        </record>
+        <record id="term_attribute_reflective" model="construction.finder.term">
+            <field name="name">reflective</field>
+            <field name="name_ar">عاكس</field>
+            <field name="kind">attribute</field>
+            <field name="domain_key">general</field>
+            <field name="synonyms">reflective
+hi vis
+hi-vis
+high visibility
+عاكس
+عاكسة
+عاكسه
+فسفوري</field>
+        </record>
+    </data>
+</odoo>
