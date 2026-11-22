@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A user reads their own searches; a manager reads everyone's. -->
+    <record id="rule_finder_log_own" model="ir.rule">
+        <field name="name">Product finder log: own searches</field>
+        <field name="model_id" ref="model_construction_finder_log"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_finder_user'))]"/>
+    </record>
+
+    <record id="rule_finder_log_manager" model="ir.rule">
+        <field name="name">Product finder log: all searches</field>
+        <field name="model_id" ref="model_construction_finder_log"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_finder_manager'))]"/>
+    </record>
+
+    <!-- Terminology is company-neutral or scoped to one company. -->
+    <record id="rule_finder_term_company" model="ir.rule">
+        <field name="name">Product finder term: company</field>
+        <field name="model_id" ref="model_construction_finder_term"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_finder_term_user,construction.finder.term user,model_construction_finder_term,group_finder_user,1,0,0,0
+access_finder_term_manager,construction.finder.term manager,model_construction_finder_term,group_finder_manager,1,1,1,1
+access_finder_log_user,construction.finder.log user,model_construction_finder_log,group_finder_user,1,0,1,0
+access_finder_log_manager,construction.finder.log manager,model_construction_finder_log,group_finder_manager,1,0,0,1
