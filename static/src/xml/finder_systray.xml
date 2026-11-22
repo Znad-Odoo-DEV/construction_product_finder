@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="construction_product_finder.FinderSystray">
+        <div class="o_finder_systray" t-if="visible">
+            <button type="button"
+                    class="o_finder_systray_button dropdown-toggle o-dropdown--no-caret"
+                    t-att-class="{'o_finder_systray_active': state.open}"
+                    t-on-click="toggle"
+                    title="AI Product Finder"
+                    aria-label="AI Product Finder"
+                    aria-expanded="false">
+                <i class="fa fa-search-plus" role="img"/>
+                <span class="o_finder_systray_dot" t-if="state.busy"/>
+            </button>
+            <div class="o_finder_panel" t-if="state.open">
+                <FinderChat mode="'panel'" close.bind="close"/>
+            </div>
+        </div>
+    </t>
+
+</templates>

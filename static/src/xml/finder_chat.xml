@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="construction_product_finder.FinderChat">
+        <div class="o_finder_chat" t-att-class="{'o_finder_chat_page': props.mode === 'page', 'o_finder_chat_panel': props.mode !== 'page'}">
+
+            <div class="o_finder_header">
+                <span class="o_finder_header_icon"><i class="fa fa-search-plus" role="img" aria-label="AI Product Finder"/></span>
+                <div class="o_finder_header_text">
+                    <div class="o_finder_header_title">AI Product Finder</div>
+                    <div class="o_finder_header_subtitle">Searches only the products that exist in Odoo</div>
+                </div>
+                <div class="o_finder_header_actions">
+                    <button type="button" class="btn btn-link btn-sm" t-on-click="reset" title="New conversation" t-if="!isEmpty">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                    <button type="button" class="btn btn-link btn-sm" t-if="props.mode !== 'page'" t-on-click="() => this.finder.openPage()" title="Open full page">
+                        <i class="fa fa-expand"/>
+                    </button>
+                    <button type="button" class="btn btn-link btn-sm" t-if="props.close" t-on-click="props.close" title="Close">
+                        <i class="fa fa-times"/>
+                    </button>
+                </div>
+            </div>
+
+            <div class="o_finder_log" t-ref="log">
+
+                <div class="o_finder_empty" t-if="isEmpty">
+                    <div class="o_finder_empty_title">Describe the material in Arabic or English</div>
+                    <div class="o_finder_empty_hint">Sizes, cores, materials and codes all help. Follow up with just the detail you want to change.</div>
+                    <div class="o_finder_examples">
+                        <button type="button" class="o_finder_example" t-foreach="state.examples" t-as="example" t-key="example"
+                                t-att-dir="direction(example)" t-on-click="() => this.onExample(example)" t-esc="example"/>
+                    </div>
+                </div>
+
+                <t t-foreach="state.messages" t-as="message" t-key="message.id">
+                    <div t-if="message.role === 'user'" class="o_finder_msg o_finder_msg_user">
+                        <div class="o_finder_bubble" t-att-dir="direction(message.text)">
+                            <span class="o_finder_attachment" t-if="message.attachment">
+                                <i class="fa fa-paperclip me-1"/><t t-esc="message.attachment"/>
+                            </span>
+                            <t t-if="message.text"><t t-if="message.attachment"><br/></t><t t-esc="message.text"/></t>
+                        </div>
+                    </div>
+
+                    <div t-else="" class="o_finder_msg o_finder_msg_assistant" t-att-class="{'o_finder_msg_error': message.error}">
+                        <div class="o_finder_bubble" t-att-dir="direction(message.text)" t-esc="message.text"/>
+
+                        <div class="o_finder_clarify" t-if="message.clarification" t-att-dir="direction(message.clarification)">
+                            <i class="fa fa-question-circle-o me-1"/><t t-esc="message.clarification"/>
+                        </div>
+
+                        <div class="o_finder_document" t-if="message.document">
+                            <div class="o_finder_document_head">
+                                <i class="fa me-2" t-att-class="message.document.kind === 'pdf' ? 'fa-file-pdf-o' : 'fa-file-image-o'"/>
+                                <span class="o_finder_document_name" t-esc="message.document.name"/>
+                                <span class="o_finder_tag" t-if="message.document.document_type" t-esc="documentLabel(message.document)"/>
+                                <span class="o_finder_tag" t-if="message.document.supplier"><i class="fa fa-truck me-1"/><t t-esc="message.document.supplier"/></span>
+                                <span class="o_finder_tag" t-if="message.document.reference"><i class="fa fa-hashtag me-1"/><t t-esc="message.document.reference"/></span>
+                                <span class="o_finder_tag" t-if="message.document.pages > 1"><t t-esc="message.document.pages"/> pages</span>
+                            </div>
+                            <t t-foreach="message.items" t-as="item" t-key="item.line_no">
+                                <div class="o_finder_line" t-att-class="{'o_finder_line_unmatched': !item.matches.length}">
+                                    <div class="o_finder_line_head">
+                                        <span class="o_finder_line_no" t-esc="item.line_no"/>
+                                        <span class="o_finder_line_desc" t-att-dir="direction(item.description)" t-esc="item.description"/>
+                                        <span class="o_finder_line_qty" t-if="formatQuantity(item)" t-esc="formatQuantity(item)"/>
+                                        <button type="button" class="btn btn-link btn-sm o_finder_line_search" t-on-click="() => this.searchLine(item)" title="Search this line in the chat">
+                                            <i class="fa fa-search"/>
+                                        </button>
+                                    </div>
+                                    <div class="o_finder_line_matches" t-if="item.matches.length">
+                                        <t t-foreach="item.matches" t-as="card" t-key="card.id">
+                                            <div class="o_finder_match" t-att-class="scoreClass(card.score)">
+                                                <span class="o_finder_match_score"><t t-esc="card.score"/>%</span>
+                                                <span class="o_finder_match_name" t-att-dir="direction(card.name)" t-esc="card.name"/>
+                                                <span class="o_finder_match_code" t-if="card.default_code" t-esc="card.default_code"/>
+                                                <span class="o_finder_match_stock" t-if="card.qty_available !== undefined and card.qty_available !== null">
+                                                    <i class="fa fa-cubes me-1"/><t t-esc="card.qty_available"/>
+                                                </span>
+                                                <button type="button" class="btn btn-link btn-sm" t-on-click="() => this.openProduct(card.id)" title="Open Product">
+                                                    <i class="fa fa-external-link"/>
+                                                </button>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div class="o_finder_line_none" t-else="">No matching product in the database</div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <t t-foreach="message.groups" t-as="group" t-key="group.key">
+                            <div class="o_finder_group">
+                                <div class="o_finder_group_label" t-att-dir="direction(group.label)">
+                                    <t t-esc="group.label"/>
+                                    <span class="o_finder_group_count" t-esc="group.results.length"/>
+                                </div>
+                                <div class="o_finder_cards">
+                                    <t t-foreach="group.results" t-as="card" t-key="card.id">
+                                        <t t-call="construction_product_finder.FinderCard"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="o_finder_meta" t-if="message.meta and (message.meta.ai_used or message.meta.ai_error)">
+                            <t t-if="message.meta.ai_used">
+                                <i class="fa fa-magic me-1"/>Ranked with AI (<t t-esc="message.meta.model"/>). Scores are estimates.
+                            </t>
+                            <t t-elif="message.meta.ai_error">
+                                <i class="fa fa-exclamation-circle me-1"/>AI ranking unavailable; database search only.
+                            </t>
+                        </div>
+                    </div>
+                </t>
+
+                <div class="o_finder_msg o_finder_msg_assistant" t-if="state.busy">
+                    <div class="o_finder_bubble o_finder_typing" aria-live="polite">
+                        <span/><span/><span/>
+                        <span class="o_finder_typing_text" t-if="state.reading">Reading the document and matching its lines…</span>
+                        <span class="o_finder_typing_text" t-else="">Searching the catalogue…</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_finder_input">
+                <input type="file" t-ref="file" class="d-none" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf" t-on-change="onFile"/>
+                <button type="button" class="btn btn-secondary o_finder_attach" t-att-disabled="state.busy" t-on-click="pickFile" title="Upload a quotation (image or PDF) to match its lines">
+                    <i class="fa fa-paperclip"/>
+                </button>
+                <textarea t-ref="input" rows="1" class="form-control"
+                          t-att-placeholder="placeholder"
+                          t-att-disabled="state.busy"
+                          t-model="local.draft"
+                          t-att-dir="direction(local.draft)"
+                          t-on-keydown="onKeydown"/>
+                <button type="button" class="btn btn-primary" t-att-disabled="state.busy || !local.draft.trim()" t-on-click="() => this.send()" title="Send">
+                    <i class="fa fa-paper-plane"/>
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="construction_product_finder.FinderAction">
+        <div class="o_action o_finder_action">
+            <FinderChat mode="'page'"/>
+        </div>
+    </t>
+
+    <t t-name="construction_product_finder.FinderCard">
+        <div class="o_finder_card" t-att-class="scoreClass(card.score)">
+            <div class="o_finder_card_head">
+                <div class="o_finder_card_name" t-att-dir="direction(card.name)">
+                    <t t-esc="card.name"/>
+                </div>
+                <div class="o_finder_card_score" t-att-title="'Estimated match'">
+                    <t t-esc="card.score"/>%
+                </div>
+            </div>
+            <div class="o_finder_card_line">
+                <span class="o_finder_tag" t-if="card.default_code"><i class="fa fa-barcode me-1"/><t t-esc="card.default_code"/></span>
+                <span class="o_finder_tag" t-if="card.category"><i class="fa fa-folder-o me-1"/><t t-esc="card.category"/></span>
+                <span class="o_finder_tag" t-if="card.uom"><i class="fa fa-balance-scale me-1"/><t t-esc="card.uom"/></span>
+                <span class="o_finder_tag" t-if="card.type"><t t-esc="typeLabel(card.type)"/></span>
+                <span class="o_finder_tag" t-if="card.company"><i class="fa fa-building-o me-1"/><t t-esc="card.company"/></span>
+                <span class="o_finder_tag o_finder_tag_stock" t-if="card.qty_available !== undefined and card.qty_available !== null">
+                    <i class="fa fa-cubes me-1"/><t t-esc="card.qty_available"/> on hand
+                </span>
+            </div>
+            <div class="o_finder_card_specs" t-if="Object.keys(card.specs || {}).length">
+                <t t-foreach="Object.entries(card.specs)" t-as="spec" t-key="spec[0]">
+                    <span class="o_finder_spec" t-esc="spec[1]"/>
+                </t>
+            </div>
+            <div class="o_finder_card_why" t-if="card.reasons and card.reasons.length">
+                <t t-foreach="card.reasons" t-as="reason" t-key="reason_index">
+                    <span class="o_finder_why" t-att-dir="direction(reason)" t-esc="reason"/>
+                </t>
+            </div>
+            <div class="o_finder_card_actions">
+                <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.openProduct(card.id)">
+                    <i class="fa fa-external-link me-1"/>Open Product
+                </button>
+            </div>
+        </div>
+    </t>
+
+</templates>
