@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_construction_finder_log_list" model="ir.ui.view">
+        <field name="name">construction.finder.log.list</field>
+        <field name="model">construction.finder.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" default_order="create_date desc">
+                <field name="create_date" string="When"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="query"/>
+                <field name="language"/>
+                <field name="intent" optional="hide"/>
+                <field name="result_count"/>
+                <field name="ai_used"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'ok'"
+                       decoration-warning="status in ('empty', 'ai_error')"
+                       decoration-danger="status == 'error'"/>
+                <field name="duration_ms" optional="show"/>
+                <field name="input_tokens" optional="hide"/>
+                <field name="output_tokens" optional="hide"/>
+                <field name="model" optional="show"/>
+                <field name="error_code" optional="show"/>
+                <field name="error_message" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_finder_log_search" model="ir.ui.view">
+        <field name="name">construction.finder.log.search</field>
+        <field name="model">construction.finder.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="query"/>
+                <field name="user_id"/>
+                <filter name="ai_used" string="AI Used" domain="[('ai_used', '=', True)]"/>
+                <filter name="empty" string="No Results" domain="[('status', '=', 'empty')]"/>
+                <filter name="errors" string="Errors" domain="[('status', 'in', ('ai_error', 'error'))]"/>
+                <separator/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '>=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)))]"/>
+                <group>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_finder_log" model="ir.actions.act_window">
+        <field name="name">Finder Search Log</field>
+        <field name="res_model">construction.finder.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nobody has asked the assistant yet</p>
+            <p>Every question leaves one line here: who asked, how many products came back,
+               and whether the language model took part. Lines are pruned after the retention period.</p>
+        </field>
+    </record>
+
+</odoo>

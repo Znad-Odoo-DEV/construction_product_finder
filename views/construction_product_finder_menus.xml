@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The full-page version of the same chat, for the command palette and the menu. -->
+    <record id="action_construction_product_finder_chat" model="ir.actions.client">
+        <field name="name">AI Product Finder</field>
+        <field name="tag">construction_product_finder.chat</field>
+    </record>
+
+    <menuitem id="menu_construction_product_finder_chat"
+              name="AI Product Finder"
+              parent="stock.menu_stock_inventory_control"
+              action="action_construction_product_finder_chat"
+              groups="construction_product_finder.group_finder_user"
+              sequence="5"/>
+
+    <menuitem id="menu_construction_product_finder_config"
+              name="AI Product Finder"
+              parent="stock.menu_stock_config_settings"
+              groups="construction_product_finder.group_finder_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_construction_finder_term"
+              name="Finder Terminology"
+              parent="menu_construction_product_finder_config"
+              action="action_construction_finder_term"
+              sequence="10"/>
+
+    <menuitem id="menu_construction_finder_log"
+              name="Finder Search Log"
+              parent="menu_construction_product_finder_config"
+              action="action_construction_finder_log"
+              sequence="20"/>
+
+</odoo>

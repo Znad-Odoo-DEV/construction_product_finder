@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_construction_finder_term_list" model="ir.ui.view">
+        <field name="name">construction.finder.term.list</field>
+        <field name="model">construction.finder.term</field>
+        <field name="arch" type="xml">
+            <list default_order="kind, sequence, name">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="name_ar"/>
+                <field name="kind"/>
+                <field name="domain_key"/>
+                <field name="synonyms"/>
+                <field name="weight" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_finder_term_form" model="ir.ui.view">
+        <field name="name">construction.finder.term.form</field>
+        <field name="model">construction.finder.term</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="cable"/>
+                            <field name="name_ar" placeholder="كبل"/>
+                            <field name="kind"/>
+                            <field name="domain_key"/>
+                        </group>
+                        <group>
+                            <field name="weight"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Synonyms">
+                        <field name="synonyms" nolabel="1" colspan="2"
+                               placeholder="cable&#10;wire&#10;كبل&#10;كيبل&#10;سلك"/>
+                    </group>
+                    <group string="Category Keywords" invisible="kind != 'domain'">
+                        <field name="category_keywords" nolabel="1" colspan="2"
+                               placeholder="electrical&#10;cables&#10;lighting"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_construction_finder_term_search" model="ir.ui.view">
+        <field name="name">construction.finder.term.search</field>
+        <field name="model">construction.finder.term</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="synonyms"/>
+                <filter name="product_type" string="Product Types" domain="[('kind', '=', 'product_type')]"/>
+                <filter name="material" string="Materials" domain="[('kind', '=', 'material')]"/>
+                <filter name="attribute" string="Attributes" domain="[('kind', '=', 'attribute')]"/>
+                <filter name="domain" string="Domains" domain="[('kind', '=', 'domain')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                    <filter name="group_domain" string="Business Domain" context="{'group_by': 'domain_key'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_finder_term" model="ir.actions.act_window">
+        <field name="name">Finder Terminology</field>
+        <field name="res_model">construction.finder.term</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_kind': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Teach the assistant a word</p>
+            <p>A concept and every way the site spells it - English, Arabic, colloquial.
+               The search reads the concept, so a new spelling here works on the next question.</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      The technical configuration, for administrators only. Using the
+      assistant needs none of this: a user in the group switches it on from
+      their own user menu.
+    -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.construction.product.finder</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="active" eval="True"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Product Finder" string="AI Product Finder" name="construction_product_finder"
+                     groups="base.group_system">
+                    <block title="Language Model" name="construction_finder_provider_block">
+                        <setting string="AI Provider"
+                                 help="Without a provider the assistant still answers from the database search alone. Anthropic Claude needs prepaid credits. Google Gemini has a free tier on which Google may use the data sent to improve its models; the paid tier does not.">
+                            <field name="construction_finder_provider"/>
+                            <div class="mt-2">
+                                <button name="action_test_ai_connection" type="object" class="btn btn-link p-0"
+                                        icon="fa-plug" string="Test connection"
+                                        help="Checks the package, the key and the model name without spending tokens."/>
+                            </div>
+                        </setting>
+                        <setting string="API Key" help="Stored server-side only. Never sent to the browser.">
+                            <field name="construction_finder_api_key" password="True"/>
+                        </setting>
+                        <setting string="Model" help="Leave empty for the provider's default: claude-opus-5 (Anthropic) or gemini-3.6-flash (Google Gemini).">
+                            <field name="construction_finder_model"/>
+                        </setting>
+                        <setting string="AI Timeout" help="Seconds to wait for the model before answering from the database alone.">
+                            <field name="construction_finder_timeout"/>
+                        </setting>
+                        <setting string="AI Effort" help="How deeply the model reasons per question. 'medium' answers in seconds; 'high' and above are smarter and slower.">
+                            <field name="construction_finder_effort"/>
+                        </setting>
+                    </block>
+                    <block title="Search Behaviour" name="construction_finder_behaviour_block">
+                        <setting string="When to ask the AI"
+                                 help="'Only when unsure' keeps the model out of questions the database already answers with confidence.">
+                            <field name="construction_finder_ai_mode"/>
+                        </setting>
+                        <setting string="Confidence Threshold"
+                                 help="Best-match score (0-100) under which the assistant asks the AI to re-rank.">
+                            <field name="construction_finder_ai_threshold"/>
+                        </setting>
+                        <setting string="Database Candidates" help="Upper bound on products collected for scoring per question.">
+                            <field name="construction_finder_max_candidates"/>
+                        </setting>
+                        <setting string="Candidates Sent to AI"
+                                 help="Only name, internal reference and category of this many top candidates leave the server.">
+                            <field name="construction_finder_ai_candidates"/>
+                        </setting>
+                        <setting string="Show Quantity on Hand" help="Adds the on-hand quantity in the current company to the top results.">
+                            <field name="construction_finder_show_stock"/>
+                        </setting>
+                    </block>
+                    <block title="Audit" name="construction_finder_audit_block">
+                        <setting string="Log Retention" help="Days to keep search log lines. 0 keeps them forever.">
+                            <field name="construction_finder_log_retention_days"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
