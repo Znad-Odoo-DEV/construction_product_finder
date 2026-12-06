@@ -213,7 +213,9 @@ class TestCustomFields(FinderCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.addClassCleanup(cls.registry.reset_changes)
+        # Odoo 20: the transaction puts the registry back when the class
+        # cursor is rolled back (registry.reset_changes is gone).
+        cls.env.transaction.will_change_registry()
         cls.env['ir.model.fields'].create({
             'name': 'x_finder_brand', 'ttype': 'char', 'field_description': 'Brand',
             'model_id': cls.env['ir.model']._get_id('product.template'), 'state': 'manual',

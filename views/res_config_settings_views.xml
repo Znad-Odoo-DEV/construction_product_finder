@@ -20,7 +20,7 @@
                             <field name="construction_finder_provider"/>
                             <div class="mt-2">
                                 <button name="action_test_ai_connection" type="object" class="btn btn-link p-0"
-                                        icon="fa-plug" string="Test connection"
+                                        icon="power" string="Test connection"
                                         help="Checks the package, the key and the model name without spending tokens."/>
                             </div>
                         </setting>

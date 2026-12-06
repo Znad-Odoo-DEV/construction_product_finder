@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 
 from ..services.normalizer import normalize
 
@@ -67,7 +67,7 @@ class ConstructionFinderTerm(models.Model):
         return words
 
     @api.model
-    @tools.ormcache()
+    @api.ormcache()
     def _get_index(self):
         """The whole terminology, compiled once per registry.
 
@@ -104,15 +104,15 @@ class ConstructionFinderTerm(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return records
 
     def write(self, vals):
         result = super().write(vals)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return result
 
     def unlink(self):
         result = super().unlink()
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return result

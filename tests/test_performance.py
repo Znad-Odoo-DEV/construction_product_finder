@@ -30,7 +30,7 @@ class TestPerformance(FinderCase):
                             'type': 'consu',
                         })
         cls.bulk = cls.env['product.template'].create(values)
-        cls.env['ir.config_parameter'].sudo().set_param('construction_product_finder.max_candidates', '300')
+        cls.env['ir.config_parameter'].sudo().set_str('construction_product_finder.max_candidates', '300')
 
     def test_candidate_cap_holds(self):
         self.assertGreater(len(self.bulk), 3000)

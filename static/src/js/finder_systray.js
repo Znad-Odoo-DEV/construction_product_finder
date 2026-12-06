@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useExternalListener, useState } from "@odoo/owl";
+import { Component, useListener, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { FinderChat } from "./finder_chat";
@@ -14,12 +14,12 @@ import { FinderChat } from "./finder_chat";
 export class FinderSystray extends Component {
     static template = "construction_product_finder.FinderSystray";
     static components = { FinderChat };
-    static props = {};
+    props = useProps({});
 
     setup() {
         this.finder = useService("construction_product_finder");
-        this.state = useState(this.finder.state);
-        useExternalListener(window, "keydown", (ev) => {
+        this.state = this.finder.state;
+        useListener(window, "keydown", (ev) => {
             if (ev.key === "Escape" && this.state.open) {
                 this.finder.toggleOpen(false);
             }

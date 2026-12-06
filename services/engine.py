@@ -346,7 +346,7 @@ class ProductFinderEngine:
                       AND word_similarity(%s, COALESCE(name->>%s, name->>'en_US', '')) > 0.45
                     ORDER BY word_similarity(%s, COALESCE(name->>%s, name->>'en_US', '')) DESC
                     LIMIT %s""",
-                query.subselect('id'), probe, lang, probe, lang, limit,
+                query.subselect(), probe, lang, probe, lang, limit,
             ))
             return [row[0] for row in self.env.cr.fetchall()]
         except Exception:  # noqa: BLE001 - a missing operator must not kill the search

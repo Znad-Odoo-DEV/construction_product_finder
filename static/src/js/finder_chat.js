@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onPatched, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, proxy, signal, t, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 
@@ -14,19 +14,18 @@ const ARABIC_RE = /[؀-ۿ]/;
  */
 export class FinderChat extends Component {
     static template = "construction_product_finder.FinderChat";
-    static props = {
-        mode: { type: String, optional: true },
-        close: { type: Function, optional: true },
-    };
-    static defaultProps = { mode: "panel" };
+    props = useProps({
+        mode: t.string().optional("panel"),
+        close: t.function().optional(),
+    });
+    inputRef = signal.ref();
+    fileRef = signal.ref();
+    logRef = signal.ref();
 
     setup() {
         this.finder = useService("construction_product_finder");
-        this.state = useState(this.finder.state);
-        this.local = useState({ draft: "" });
-        this.inputRef = useRef("input");
-        this.fileRef = useRef("file");
-        this.logRef = useRef("log");
+        this.state = this.finder.state;
+        this.local = proxy({ draft: "" });
         this.lastCount = 0;
 
         onMounted(() => {
@@ -68,11 +67,11 @@ export class FinderChat extends Component {
     }
 
     focusInput() {
-        this.inputRef.el?.focus();
+        this.inputRef()?.focus();
     }
 
     scrollToEnd() {
-        const el = this.logRef.el;
+        const el = this.logRef();
         if (el) {
             el.scrollTop = el.scrollHeight;
         }
@@ -102,7 +101,7 @@ export class FinderChat extends Component {
     }
 
     pickFile() {
-        this.fileRef.el?.click();
+        this.fileRef()?.click();
     }
 
     async onFile(ev) {

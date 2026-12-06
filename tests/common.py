@@ -72,7 +72,7 @@ class FinderCase(TransactionCase):
             'group_ids': [(6, 0, [cls.env.ref('base.group_user').id, group_user.id])],
             'company_id': cls.company_b.id, 'company_ids': [(6, 0, [cls.company_b.id])],
         })
-        cls.env['ir.config_parameter'].sudo().set_param('construction_product_finder.provider', 'none')
+        cls.env['ir.config_parameter'].sudo().set_str('construction_product_finder.provider', 'none')
 
     def ask(self, text, context=None, user=None):
         finder = self.env['construction.product.finder'].with_user(user or self.user)

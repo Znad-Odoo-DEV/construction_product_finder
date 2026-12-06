@@ -41,8 +41,8 @@ class ConstructionFinderLog(models.Model):
     @api.model
     def _gc_logs(self):
         """Drop lines older than the retention period. Called by the cron."""
-        days = int(self.env['ir.config_parameter'].sudo().get_param(
-            'construction_product_finder.log_retention_days', 90) or 0)
+        days = self.env['ir.config_parameter'].sudo().get_int(
+            'construction_product_finder.log_retention_days', 90)
         if days <= 0:
             return
         cutoff = fields.Datetime.now() - timedelta(days=days)

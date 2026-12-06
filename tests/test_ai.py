@@ -44,9 +44,9 @@ class TestAI(FinderCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         params = self.env['ir.config_parameter'].sudo()
-        params.set_param('construction_product_finder.provider', 'fake')
-        params.set_param('construction_product_finder.ai_mode', 'always')
-        params.set_param('construction_product_finder.ai_candidates', '10')
+        params.set_str('construction_product_finder.provider', 'fake')
+        params.set_str('construction_product_finder.ai_mode', 'always')
+        params.set_str('construction_product_finder.ai_candidates', '10')
 
     def analysis(self, ranking, **overrides):
         data = {
@@ -151,8 +151,8 @@ class TestAI(FinderCase):
         self.assertIn(self.p_cu4c10.id, self.ids(response))
 
     def test_auto_mode_skips_confident_answers(self):
-        self.env['ir.config_parameter'].sudo().set_param('construction_product_finder.ai_mode', 'auto')
-        self.env['ir.config_parameter'].sudo().set_param('construction_product_finder.ai_threshold', '60')
+        self.env['ir.config_parameter'].sudo().set_str('construction_product_finder.ai_mode', 'auto')
+        self.env['ir.config_parameter'].sudo().set_str('construction_product_finder.ai_threshold', '60')
         FakeProvider.result = self.analysis([])
         response = self.ask("PL-PPR-ELB-2")
         self.assertFalse(response['meta']['ai_used'])
@@ -161,7 +161,7 @@ class TestAI(FinderCase):
         self.assertEqual(len(FakeProvider.payloads), 1)
 
     def test_off_mode_never_calls(self):
-        self.env['ir.config_parameter'].sudo().set_param('construction_product_finder.ai_mode', 'off')
+        self.env['ir.config_parameter'].sudo().set_str('construction_product_finder.ai_mode', 'off')
         FakeProvider.result = self.analysis([])
         self.ask("شي غريب ما بعرف شو اسمه")
         self.assertEqual(FakeProvider.payloads, [])

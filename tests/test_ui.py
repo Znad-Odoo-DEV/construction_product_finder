@@ -21,7 +21,7 @@ class TestUI(HttpCase):
             'group_ids': [(4, self.env.ref('construction_product_finder.group_finder_user').id)],
             'construction_finder_enabled': True,
         })
-        self.env['ir.config_parameter'].sudo().set_param('construction_product_finder.provider', 'none')
+        self.env['ir.config_parameter'].sudo().set_str('construction_product_finder.provider', 'none')
 
     def test_finder_tour(self):
         self.start_tour('/odoo', 'construction_product_finder_tour', login='admin')

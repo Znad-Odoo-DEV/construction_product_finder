@@ -7,17 +7,9 @@ class ResUsers(models.Model):
     _inherit = 'res.users'
 
     construction_finder_enabled = fields.Boolean(
-        string="AI Product Finder", default=False,
+        string="AI Product Finder", default=False, user_writeable=True,
         help="Shows the assistant's icon in the top bar. Only a user in the "
              "AI Product Finder group can switch it on.")
-
-    @property
-    def SELF_READABLE_FIELDS(self):
-        return super().SELF_READABLE_FIELDS + ['construction_finder_enabled']
-
-    @property
-    def SELF_WRITEABLE_FIELDS(self):
-        return super().SELF_WRITEABLE_FIELDS + ['construction_finder_enabled']
 
     def action_toggle_product_finder(self):
         """Switch the assistant on or off for the calling user; returns the new state."""

@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_finder_term_user,construction.finder.term user,construction.finder.term,group_finder_user,r,
+access_finder_term_manager,construction.finder.term manager,construction.finder.term,group_finder_manager,crud,
+rule_finder_term_company,Product finder term: company,construction.finder.term,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_finder_log_user,construction.finder.log user (Product finder log: own searches),construction.finder.log,group_finder_user,cr,"[('user_id', '=', user.id)]"
+access_finder_log_manager,construction.finder.log manager,construction.finder.log,group_finder_manager,crd,

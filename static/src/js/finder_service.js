@@ -4,7 +4,7 @@ import { registry } from "@web/core/registry";
 import { session } from "@web/session";
 import { user } from "@web/core/user";
 import { _t } from "@web/core/l10n/translation";
-import { reactive } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 
 /**
  * One conversation for the whole web client.
@@ -31,7 +31,7 @@ export const finderService = {
     dependencies: ["orm", "action", "notification"],
     start(env, { orm, action, notification }) {
         const info = session.construction_product_finder || {};
-        const state = reactive({
+        const state = proxy({
             available: Boolean(info.available),
             enabled: Boolean(info.enabled),
             manager: Boolean(info.manager),

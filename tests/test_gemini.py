@@ -131,9 +131,9 @@ class TestGeminiProvider(FinderCase):
 
     def test_end_to_end_through_ask(self):
         params = self.env['ir.config_parameter'].sudo()
-        params.set_param('construction_product_finder.provider', 'gemini')
-        params.set_param('construction_product_finder.api_key', 'g-key')
-        params.set_param('construction_product_finder.ai_mode', 'always')
+        params.set_str('construction_product_finder.provider', 'gemini')
+        params.set_str('construction_product_finder.api_key', 'g-key')
+        params.set_str('construction_product_finder.ai_mode', 'always')
         reply = {'language': 'ar', 'intent': 'product_search', 'normalized_query': 'copper cable 4 core 10 sqmm',
                  'filters': {'product_type': 'cable', 'material': 'copper', 'specs': ['4 core', '10 sqmm']},
                  'ranking': [{'id': self.p_cu4c10.id, 'score': 95, 'reason': 'exact'}], 'clarification': None,
