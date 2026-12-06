@@ -13,7 +13,8 @@ re-ranks what the database returned.
 
 ## Installation
 
-- Module: `construction_product_finder` (Odoo 19, LGPL-3). Depends on `web`, `product`, `stock`.
+- Module: `construction_product_finder` (Odoo 20, LGPL-3). Depends on `web`, `product`, `stock`.
+  This is branch `20.0`, tested on Odoo 20 Community; the Odoo 19 version is on `main`.
 - Python: the language model layer uses the official `anthropic` SDK, listed in
   (`pip install anthropic`). The import is lazy: without the package the module installs and runs in
   database-only mode and the settings page reports the provider as unavailable.
@@ -203,6 +204,14 @@ retention period.
 | A word is not understood | add it as a synonym on the concept (Finder Terminology); check the normalised form in the log's *normalized_query*. |
 | Product exists but never appears | archived? company? the user's product access? try its internal reference. |
 | Slow answers | lower *Database Candidates*; check `pg_trgm`; look at *duration_ms* in the log. |
+
+## Odoo 20
+
+Ported from the Odoo 19 version: access rights as `ir.access` (model access and
+record rules in one file), the typed `ir.config_parameter` getters, OWL 3
+templates of the chat, the systray and the service, Material Symbols icons,
+and `ormcache` invalidation through the transaction. It installs on Odoo 20
+Community and its tests pass there.
 
 ## License
 
