@@ -208,12 +208,14 @@ class TestCustomFields(FinderCase):
 
     The field is created once for the class: a manual field changes the
     registry, and a per-test savepoint would leave the field without its
-    column for the tests that follow."""
+    column for the tests that follow. Odoo's TransactionCase sets the
+    registry back once the class cursor is closed; resetting it earlier, on a
+    second cursor while the class transaction still holds the new column,
+    can wait forever on another module's view of the product table."""
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.addClassCleanup(cls.registry.reset_changes)
         cls.env['ir.model.fields'].create({
             'name': 'x_finder_brand', 'ttype': 'char', 'field_description': 'Brand',
             'model_id': cls.env['ir.model']._get_id('product.template'), 'state': 'manual',
