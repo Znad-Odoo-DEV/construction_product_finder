@@ -14,8 +14,8 @@ re-ranks what the database returned.
 ## Installation
 
 - Module: `construction_product_finder` (Odoo 19, LGPL-3). Depends on `web`, `product`, `stock`.
-- Python: the language model layer uses the official `anthropic` SDK, listed in
-  (`pip install anthropic`). The import is lazy: without the package the module installs and runs in
+- Python: the language model layer uses the official `anthropic` SDK (`pip install anthropic`). It is
+  left out of the manifest on purpose: the import is lazy, so without the package the module installs and runs in
   database-only mode and the settings page reports the provider as unavailable.
 - PostgreSQL: `pg_trgm` is used when present (Odoo's own `registry.has_trigram`)
   for a typo-tolerant pass on product names; nothing breaks without it.
