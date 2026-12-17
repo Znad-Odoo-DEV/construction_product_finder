@@ -138,7 +138,7 @@ class ConstructionProductFinder(models.AbstractModel):
         return config
 
     @api.model
-    def _check_access(self):
+    def _check_finder_rights(self):
         if not self.env.user.has_group('construction_product_finder.group_finder_user'):
             raise AccessError(_("You are not allowed to use the AI Product Finder."))
 
@@ -154,7 +154,7 @@ class ConstructionProductFinder(models.AbstractModel):
         :return: reply, clarification, groups of product cards, the new
                  understanding (for the next turn) and a little metadata
         """
-        self._check_access()
+        self._check_finder_rights()
         started = time.monotonic()
         message = (message or '').strip()[:MAX_QUERY_CHARS]
         previous = (context or {}).get('understanding') if isinstance(context, dict) else None
@@ -201,7 +201,7 @@ class ConstructionProductFinder(models.AbstractModel):
         :return: reply, the document's header, one entry per line with its
                  top matches, and the usual metadata
         """
-        self._check_access()
+        self._check_finder_rights()
         started = time.monotonic()
         config = self._config()
         language = detect_language(message or '') if (message or '').strip() else _user_language(self.env)

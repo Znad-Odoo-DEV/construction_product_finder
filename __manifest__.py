@@ -22,7 +22,7 @@ switches it on from their own user menu and the icon appears in the top bar.
     'author': "Znad-Odoo-DEV",
     'website': "https://github.com/Znad-Odoo-DEV/construction_product_finder",
     'category': 'Inventory',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'license': 'LGPL-3',
     'depends': ['web', 'product', 'stock'],
     'data': [
