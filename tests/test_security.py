@@ -18,6 +18,17 @@ class TestSecurity(FinderCase):
         with self.assertRaises(AccessError):
             self.env['construction.finder.log'].with_user(self.outsider).search([])
 
+    def test_orm_access_check_intact(self):
+        # The finder's own rights check (_check_finder_access) must not shadow
+        # the ORM's _check_access(operation): Odoo calls it on every model
+        # (views, has_access, check_access) and a different signature raised
+        # TypeError.
+        Finder = self.env['construction.product.finder'].with_user(self.user)
+        self.assertIsInstance(Finder.has_access('read'), bool)
+        with self.assertRaises(AccessError):
+            # an abstract model has no access rights of its own
+            Finder.check_access('read')
+
     def test_multi_company_visibility(self):
         # Company A's user never sees company B's product; company B's user sees it.
         response = self.ask("copper cable 4 core 10mm", user=self.user)
